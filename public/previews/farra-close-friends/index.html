@@ -18,6 +18,8 @@
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
+  /* Fundo: porta com cordão (identidade da Farra), em preto e branco e bem escurecida, fixa atrás do conteúdo. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.82) 45%, rgba(10,10,10,.95) 100%), url(/previews/farra-close-friends/fundo.jpg) 61% center/cover; filter: grayscale(1) contrast(1.1); }
   main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 32px; }
   .mono { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
   .topo { display: flex; justify-content: space-between; align-items: center; }
@@ -195,7 +197,9 @@
     </div>
   </details>
 
-  <footer class="mono" style="--i:6">A farra nunca pode parar.</footer>
+  <a class="botao linha" style="--i:6" id="info" target="_blank" rel="noopener">Mais informações</a>
+
+  <footer class="mono" style="--i:7">A farra nunca pode parar.</footer>
 </main>
 
 <script>
@@ -203,6 +207,7 @@
   const WHATSAPP = "5534984251140";
   // App da web do Apps Script que grava a lista na planilha "FARRA. Close Friends 04-12 - Lista" (Drive da mouvecreative).
   const PLANILHA = "https://script.google.com/macros/s/AKfycbwr5w9Nz19WqUDDurYg1V0dlREAExrwJcFiwcHyqArPDvmdzfWU3CKmiMSzMRt-mn1P/exec";
+  document.getElementById("info").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Oi! Quero mais informações sobre a FARRA. Close Friends (sexta 11/12, Wake Park Palmeiras).")}`;
   const form = document.getElementById("lista");
   const erro = document.getElementById("erro");
   const enviar = document.getElementById("enviar");
