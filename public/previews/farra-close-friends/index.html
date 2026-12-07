@@ -65,7 +65,7 @@
   footer { text-align: center; color: var(--cinza); }
   .por { color: var(--verde); }
 
-  /* Tela depois da confirmação: status, quem já está na lista e os 2 convites. */
+  /* Tela depois da confirmação: status, quem já está na lista e o botão de convite. */
   .pronto { background: rgba(22,22,24,.92); border: 1px solid var(--fumaca); padding: 24px 20px; display: grid; gap: 24px; }
   form[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
   .pronto h2 { font-stretch: 112%; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
@@ -206,21 +206,11 @@
   }
 
   function prepararConvites(nome) {
-    // shortcut: o limite de 2 convites fica só no navegador (localStorage); trocar por código único por convidado se alguém abusar.
-    const chave = `farra-cf-convites:${nome}`;
-    let usados = [];
-    try { usados = JSON.parse(localStorage.getItem(chave)) || []; } catch {}
+    // Sem limite de convites: o botão pode ser usado quantas vezes a pessoa quiser.
     const link = `${location.origin}${location.pathname}?por=${encodeURIComponent(nome)}`;
     const texto = `Você é meu convidado na FARRA. Close Friends. Sexta 11/12, 22h, Wake Park Palmeiras. Funk & House. Põe seu nome na lista: ${link}`;
-    document.querySelectorAll(".convite").forEach((b) => {
-      const marcar = () => { b.disabled = true; b.textContent = `Convite ${b.dataset.n} enviado`; };
-      if (usados.includes(b.dataset.n)) marcar();
-      b.addEventListener("click", () => {
-        window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-        usados.push(b.dataset.n);
-        try { localStorage.setItem(chave, JSON.stringify(usados)); } catch {}
-        marcar();
-      });
+    document.querySelector(".convite").addEventListener("click", () => {
+      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     });
   }
 
