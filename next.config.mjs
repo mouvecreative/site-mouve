@@ -36,6 +36,12 @@ const nextConfig = {
           has: [{ type: "host", value: "(www\\.)?drgustavoboaventura\\.com\\.br" }],
           destination: "/previews/curso-full-face/index.html",
         },
+        // Domínio da FARRA. Close Friends: a home é a página da lista da festa.
+        {
+          source: "/",
+          has: [{ type: "host", value: "(www\\.)?farrafriends\\.com\\.br" }],
+          destination: "/previews/farra-close-friends/index.html",
+        },
       ],
       afterFiles: [
         // Landing page de vendas de LPs, servida como HTML estático em /lps
