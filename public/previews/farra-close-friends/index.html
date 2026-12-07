@@ -80,11 +80,41 @@
   .botao.linha { background: transparent; color: var(--papel); border: 1px solid var(--papel); }
   .botao.linha:disabled { color: var(--cinza); border-color: var(--fumaca); cursor: default; }
   .botao:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
+
+  /* Local: o nome do lugar e o botão abrem o Google Maps. */
+  .dados a { color: inherit; text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
+  .mapa { display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .mapa svg { width: 18px; height: 18px; }
+
+  /* Lista aberta para quem quiser ver quem já confirmou. */
+  .lista { border: 1px solid var(--fumaca); }
+  .lista summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .lista summary::-webkit-details-marker { display: none; }
+  .lista summary::after { content: "+"; font-size: 20px; color: var(--verde); transition: transform .3s ease; }
+  .lista[open] summary::after { transform: rotate(45deg); }
+  .lista summary:focus-visible { outline: 2px solid var(--papel); outline-offset: -2px; }
+  .lista .conteudo { padding: 0 20px 20px; display: grid; gap: 12px; }
+  .lista .conteudo p { color: var(--cinza); font-size: 14px; }
+
+  /* Animações: entrada em cascata, o ponto do close friends pulsando e os nomes chegando um a um. */
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes aparecer { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
+  @keyframes pulso { 0%, 100% { filter: drop-shadow(0 0 0 rgba(53,199,89,0)); } 50% { filter: drop-shadow(0 0 10px rgba(53,199,89,.75)); } }
+  @keyframes girar { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  main > * { animation: subir .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .5s cubic-bezier(.3,1.6,.5,1) both, pulso 2.4s 1.2s ease-in-out infinite; }
+  .ponto polygon { transform-origin: 50px 50px; animation: girar 9s 1.2s linear infinite; }
+  .pronto:not([hidden]) { animation: subir .5s ease both; }
+  .nomes li { animation: subir .4s ease both; animation-delay: calc(var(--n, 0) * 45ms); }
+  .enviar, .botao { transition: transform .15s ease, filter .15s ease; }
+  .enviar:active, .botao:active { transform: scale(.98); }
+  @media (hover: hover) { .enviar:hover, .botao.cheio:hover { filter: brightness(1.1); } .botao.linha:hover { background: var(--papel); color: var(--preto); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="topo">
+  <div class="topo" style="--i:0">
     <svg viewBox="0 0 100 100" role="img" aria-label="Farra">
       <g fill="currentColor" transform="translate(23 0)"><ellipse cx="0" cy="83" rx="15" ry="4.5"/><rect x="-3.5" y="25" width="7" height="58" rx="1.2"/><circle cx="0" cy="18.5" r="6.8"/><rect x="-5.5" y="28" width="11" height="4" rx="2"/></g>
       <g fill="currentColor" transform="translate(77 0)"><ellipse cx="0" cy="83" rx="15" ry="4.5"/><rect x="-3.5" y="25" width="7" height="58" rx="1.2"/><circle cx="0" cy="18.5" r="6.8"/><rect x="-5.5" y="28" width="11" height="4" rx="2"/></g>
@@ -93,21 +123,26 @@
     <span class="mono">Apenas convidados</span>
   </div>
 
-  <header class="capa">
+  <header class="capa" style="--i:1">
     <h1>Farra<svg class="ponto" viewBox="0 0 100 100" aria-label="."><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
     <p class="cf">Close Friends</p>
     <p class="mono">Se você recebeu, você é nosso convidado.</p>
     <p class="mono por" id="por" hidden></p>
   </header>
 
-  <div class="dados">
+  <div class="dados" style="--i:2">
     <div><small class="mono">Sexta</small><b>11.12 · 22h</b></div>
-    <div><small class="mono">Onde</small><b>Wake Park Palmeiras</b></div>
+    <div><small class="mono">Onde</small><b><a href="https://www.google.com/maps/search/?api=1&amp;query=Wake+Park+Palmeiras" target="_blank" rel="noopener">Wake Park Palmeiras</a></b></div>
     <div><small class="mono">Som</small><b>Funk &amp; House</b></div>
     <div><small class="mono">Entrada</small><b>Só com nome</b></div>
   </div>
 
-  <form id="lista" novalidate>
+  <a class="botao linha mapa" style="--i:3" href="https://www.google.com/maps/search/?api=1&amp;query=Wake+Park+Palmeiras" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+    Como chegar
+  </a>
+
+  <form id="lista" novalidate style="--i:4">
     <fieldset>
       <legend>Bota seu nome na lista</legend>
       <div class="opcoes">
@@ -152,7 +187,15 @@
     </div>
   </section>
 
-  <footer class="mono">A farra nunca pode parar.</footer>
+  <details class="lista" id="ver-lista" style="--i:5">
+    <summary class="mono">Ver quem está na lista</summary>
+    <div class="conteudo">
+      <p id="lista-status">Carregando...</p>
+      <ul class="nomes" id="lista-toda"></ul>
+    </div>
+  </details>
+
+  <footer class="mono" style="--i:6">A farra nunca pode parar.</footer>
 </main>
 
 <script>
@@ -193,16 +236,43 @@
     } catch { return false; }
   }
 
+  // A planilha devolve todos os confirmados em ordem alfabética (primeiro nome + inicial).
+  async function buscarNomes() {
+    const { nomes } = await (await fetch(PLANILHA)).json();
+    return nomes || [];
+  }
+
+  // Preenche uma lista de nomes; com max, mostra só os primeiros e um "+N" no fim.
+  function preencher(ul, nomes, max = nomes.length) {
+    const itens = nomes.slice(0, max).map((n, i) => {
+      const li = Object.assign(document.createElement("li"), { textContent: n });
+      li.style.setProperty("--n", i);
+      return li;
+    });
+    if (nomes.length > max) itens.push(Object.assign(document.createElement("li"), { className: "mais", textContent: `+${nomes.length - max}` }));
+    ul.replaceChildren(...itens);
+  }
+
   async function mostrarNomes() {
     try {
-      const { total, nomes } = await (await fetch(PLANILHA)).json();
-      if (!total) return;
-      const ul = document.getElementById("nomes");
-      ul.replaceChildren(...nomes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
-      if (total > nomes.length) ul.append(Object.assign(document.createElement("li"), { className: "mais", textContent: `+${total - nomes.length}` }));
+      const nomes = await buscarNomes();
+      if (!nomes.length) return;
+      preencher(document.getElementById("nomes"), nomes, 12);
       document.getElementById("na-lista").hidden = false;
     } catch { /* sem nomes, a tela segue sem esse bloco */ }
   }
+
+  // "Ver quem está na lista": busca de novo a cada abertura para mostrar quem acabou de entrar.
+  document.getElementById("ver-lista").addEventListener("toggle", async (e) => {
+    if (!e.target.open) return;
+    const status = document.getElementById("lista-status");
+    status.textContent = "Carregando...";
+    try {
+      const nomes = await buscarNomes();
+      preencher(document.getElementById("lista-toda"), nomes);
+      status.textContent = nomes.length ? `${nomes.length} ${nomes.length === 1 ? "nome confirmado" : "nomes confirmados"}.` : "Ninguém na lista ainda. Seja o primeiro.";
+    } catch { status.textContent = "Não deu para carregar a lista agora. Tente de novo."; }
+  });
 
   function prepararConvites(nome) {
     // Sem limite de convites: o botão pode ser usado quantas vezes a pessoa quiser.
