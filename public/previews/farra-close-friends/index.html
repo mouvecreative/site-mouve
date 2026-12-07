@@ -20,7 +20,7 @@
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
   /* Fundo: porta com cordão (identidade da Farra), em preto e branco e bem escurecida, fixa atrás do conteúdo. */
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.82) 45%, rgba(10,10,10,.95) 100%), url(/previews/farra-close-friends/fundo.jpg) 61% center/cover; filter: grayscale(1) contrast(1.1); }
-  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 32px; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 40px; }
   .mono { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
   .topo { display: flex; justify-content: space-between; align-items: center; }
   .topo svg { width: 36px; height: 36px; color: var(--papel); }
@@ -38,7 +38,7 @@
   .dados small { color: var(--cinza); }
   .dados b { font-stretch: 112%; font-weight: 700; font-size: 20px; text-transform: uppercase; line-height: 1.15; }
 
-  form { background: rgba(22,22,24,.92); border: 1px solid var(--fumaca); padding: 24px 20px; display: grid; gap: 20px; }
+  form { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 20px; }
   fieldset { border: 0; padding: 0; display: grid; gap: 10px; }
   legend, label { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); margin-bottom: 10px; }
   .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -68,7 +68,7 @@
   .por { color: var(--verde); }
 
   /* Tela depois da confirmação: status, quem já está na lista e o botão de convite. */
-  .pronto { background: rgba(22,22,24,.92); border: 1px solid var(--fumaca); padding: 24px 20px; display: grid; gap: 24px; }
+  .pronto { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 28px; }
   form[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
   .pronto h2 { font-stretch: 112%; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
   .pronto p { color: var(--cinza); font-size: 15px; }
@@ -85,27 +85,25 @@
 
   /* Local: o nome do lugar e o botão abrem o Google Maps. */
   .dados a { color: inherit; text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
-  .mapa { display: flex; justify-content: center; align-items: center; gap: 10px; }
-  .mapa svg { width: 18px; height: 18px; }
+  .links { display: flex; justify-content: center; gap: 28px; }
+  .links a { color: var(--papel); text-decoration: underline; text-decoration-color: var(--fumaca); text-underline-offset: 6px; padding: 8px 0; }
+  .links a:focus-visible { outline: 2px solid var(--papel); outline-offset: 4px; }
 
   /* Lista aberta para quem quiser ver quem já confirmou. */
-  .lista { border: 1px solid var(--fumaca); }
-  .lista summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .lista { border-top: 1px solid var(--fumaca); border-bottom: 1px solid var(--fumaca); }
+  .lista summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
   .lista summary::-webkit-details-marker { display: none; }
   .lista summary::after { content: "+"; font-size: 20px; color: var(--verde); transition: transform .3s ease; }
   .lista[open] summary::after { transform: rotate(45deg); }
   .lista summary:focus-visible { outline: 2px solid var(--papel); outline-offset: -2px; }
-  .lista .conteudo { padding: 0 20px 20px; display: grid; gap: 12px; }
+  .lista .conteudo { padding: 0 0 20px; display: grid; gap: 12px; }
   .lista .conteudo p { color: var(--cinza); font-size: 14px; }
 
-  /* Animações: entrada em cascata, o ponto do close friends pulsando e os nomes chegando um a um. */
+  /* Animações: entrada em cascata, o ponto do close friends aparecendo e os nomes chegando um a um. */
   @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes aparecer { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
-  @keyframes pulso { 0%, 100% { filter: drop-shadow(0 0 0 rgba(53,199,89,0)); } 50% { filter: drop-shadow(0 0 10px rgba(53,199,89,.75)); } }
-  @keyframes girar { from { transform: rotate(0); } to { transform: rotate(360deg); } }
   main > * { animation: subir .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .5s cubic-bezier(.3,1.6,.5,1) both, pulso 2.4s 1.2s ease-in-out infinite; }
-  .ponto polygon { transform-origin: 50px 50px; animation: girar 9s 1.2s linear infinite; }
+  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .5s cubic-bezier(.3,1.6,.5,1) both; }
   .pronto:not([hidden]) { animation: subir .5s ease both; }
   .nomes li { animation: subir .4s ease both; animation-delay: calc(var(--n, 0) * 45ms); }
   .enviar, .botao { transition: transform .15s ease, filter .15s ease; }
@@ -128,25 +126,18 @@
   <header class="capa" style="--i:1">
     <h1>Farra<svg class="ponto" viewBox="0 0 100 100" aria-label="."><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
     <p class="cf">Close Friends</p>
-    <p class="mono">Se você recebeu, você é nosso convidado.</p>
+    <p class="mono">Funk &amp; House · Se você recebeu, você é nosso convidado.</p>
     <p class="mono por" id="por" hidden></p>
   </header>
 
   <div class="dados" style="--i:2">
     <div><small class="mono">Sexta</small><b>11.12 · 22h</b></div>
     <div><small class="mono">Onde</small><b><a href="https://www.google.com/maps/search/?api=1&amp;query=Wake+Park+Palmeiras" target="_blank" rel="noopener">Wake Park Palmeiras</a></b></div>
-    <div><small class="mono">Som</small><b>Funk &amp; House</b></div>
-    <div><small class="mono">Entrada</small><b>Só com nome</b></div>
   </div>
-
-  <a class="botao linha mapa" style="--i:3" href="https://www.google.com/maps/search/?api=1&amp;query=Wake+Park+Palmeiras" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
-    Como chegar
-  </a>
 
   <form id="lista" novalidate style="--i:4">
     <fieldset>
-      <legend>Bota seu nome na lista</legend>
+      <legend>Coloque seu nome na lista</legend>
       <div class="opcoes">
         <input type="radio" name="tipo" id="mulher" value="mulher"><label for="mulher"><b>Mulher</b><span>Grátis, só o nome</span></label>
         <input type="radio" name="tipo" id="homem" value="homem"><label for="homem"><b>Homem</b><span>R$ 30 no Pix</span></label>
@@ -197,7 +188,10 @@
     </div>
   </details>
 
-  <a class="botao linha" style="--i:6" id="info" target="_blank" rel="noopener">Mais informações</a>
+  <nav class="links mono" style="--i:6">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Wake+Park+Palmeiras" target="_blank" rel="noopener">Como chegar</a>
+    <a id="info" target="_blank" rel="noopener">Mais informações</a>
+  </nav>
 
   <footer class="mono" style="--i:7">A farra nunca pode parar.</footer>
 </main>
