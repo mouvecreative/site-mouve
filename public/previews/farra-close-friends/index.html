@@ -69,7 +69,7 @@
 
   /* Tela depois da confirmação: status, quem já está na lista e o botão de convite. */
   .pronto { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 28px; }
-  form[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
+  form[hidden], .lista[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
   .pronto h2 { font-stretch: 112%; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
   .pronto p { color: var(--cinza); font-size: 15px; }
   .bloco { display: grid; gap: 12px; }
@@ -180,7 +180,7 @@
     </div>
   </section>
 
-  <details class="lista" id="ver-lista" style="--i:5">
+  <details class="lista" id="ver-lista" style="--i:5" hidden>
     <summary class="mono">Ver quem está na lista</summary>
     <div class="conteudo">
       <p id="lista-status">Carregando...</p>
@@ -261,6 +261,11 @@
     } catch { /* sem nomes, a tela segue sem esse bloco */ }
   }
 
+  // A lista só aparece para quem já confirmou (nesta visita ou antes, neste aparelho).
+  // shortcut: a marca fica no localStorage e os nomes vêm de um GET público; trocar por código por pessoa se precisar fechar de verdade.
+  const verLista = document.getElementById("ver-lista");
+  try { if (localStorage.getItem("farra-cf-confirmou")) verLista.hidden = false; } catch {}
+
   // "Ver quem está na lista": busca de novo a cada abertura para mostrar quem acabou de entrar.
   document.getElementById("ver-lista").addEventListener("toggle", async (e) => {
     if (!e.target.open) return;
@@ -315,6 +320,8 @@
     prepararConvites(nome);
     form.hidden = true;
     pronto.hidden = false;
+    verLista.hidden = false;
+    try { localStorage.setItem("farra-cf-confirmou", "1"); } catch {}
     pronto.scrollIntoView({ behavior: "smooth", block: "start" });
     if (gravou) mostrarNomes();
   });
