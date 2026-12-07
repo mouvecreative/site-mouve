@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   /* Página de lista da FARRA. Close Friends: escolhe mulher/homem, digita o nome e vai para o WhatsApp da Mouve.
-     Homem paga R$ 30 no Pix antes e manda o comprovante. A lista fica no WhatsApp, nada é salvo aqui. */
+     Homem paga R$ 30 no Pix antes e manda o comprovante. A lista fica na planilha do Apps Script (PLANILHA). */
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
@@ -63,6 +63,23 @@
   .erro { color: #FF453A; font-size: 14px; min-height: 1.5em; }
   .nota { color: var(--cinza); font-size: 14px; text-align: center; }
   footer { text-align: center; color: var(--cinza); }
+  .por { color: var(--verde); }
+
+  /* Tela depois da confirmação: status, quem já está na lista e os 2 convites. */
+  .pronto { background: rgba(22,22,24,.92); border: 1px solid var(--fumaca); padding: 24px 20px; display: grid; gap: 24px; }
+  form[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
+  .pronto h2 { font-stretch: 112%; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
+  .pronto p { color: var(--cinza); font-size: 15px; }
+  .bloco { display: grid; gap: 12px; }
+  .bloco h3 { font-family: "IBM Plex Mono", Menlo, monospace; font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+  .nomes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .nomes li { padding: 6px 10px; border: 1px solid var(--fumaca); font-size: 15px; }
+  .nomes li.mais { color: var(--cinza); }
+  .botao { display: block; width: 100%; padding: 16px; text-align: center; text-decoration: none; font-stretch: 112%; font-weight: 800; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+  .botao.cheio { background: var(--verde); color: var(--preto); border: 0; }
+  .botao.linha { background: transparent; color: var(--papel); border: 1px solid var(--papel); }
+  .botao.linha:disabled { color: var(--cinza); border-color: var(--fumaca); cursor: default; }
+  .botao:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -80,6 +97,7 @@
     <h1>Farra<svg class="ponto" viewBox="0 0 100 100" aria-label="."><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
     <p class="cf">Close Friends</p>
     <p class="mono">Se você recebeu, você é nosso convidado.</p>
+    <p class="mono por" id="por" hidden></p>
   </header>
 
   <div class="dados">
@@ -109,13 +127,31 @@
         <code id="chave">wakeparkpalmeirasbar@gmail.com</code>
         <button type="button" class="copiar" id="copiar">Copiar</button>
       </div>
-      <p><b>2.</b> Toque no botão e mande o comprovante no WhatsApp. Seu nome entra na lista quando o Pix cair.</p>
+      <p><b>2.</b> Confirme aqui e depois mande o comprovante no WhatsApp. Seu nome entra na lista quando o Pix cair.</p>
     </div>
 
     <p class="erro" id="erro" role="alert"></p>
-    <button class="enviar" type="submit" id="enviar">Confirmar no WhatsApp</button>
+    <button class="enviar" type="submit" id="enviar">Confirmar presença</button>
     <p class="nota">Nome na lista é pessoal e intransferível. Leve documento com foto.</p>
   </form>
+
+  <section class="pronto" id="pronto" hidden aria-live="polite">
+    <div class="bloco">
+      <h2 id="pronto-titulo"></h2>
+      <p id="pronto-texto"></p>
+      <a class="botao cheio" id="whatsapp" target="_blank" rel="noopener" hidden>Mandar comprovante no WhatsApp</a>
+    </div>
+    <div class="bloco" id="na-lista" hidden>
+      <h3>Quem já está na lista</h3>
+      <ul class="nomes" id="nomes"></ul>
+    </div>
+    <div class="bloco">
+      <h3>Você tem 2 convites</h3>
+      <p>Cada botão abre o WhatsApp para você mandar o link para uma pessoa.</p>
+      <button type="button" class="botao linha convite" data-n="1">Enviar convite 1</button>
+      <button type="button" class="botao linha convite" data-n="2">Enviar convite 2</button>
+    </div>
+  </section>
 
   <footer class="mono">A farra nunca pode parar.</footer>
 </main>
@@ -124,7 +160,7 @@
   // WhatsApp da Mouve, que recebe as confirmações e os comprovantes.
   const WHATSAPP = "5534984251140";
   // App da web do Apps Script que grava a lista na planilha "FARRA. Close Friends 04-12 - Lista" (Drive da mouvecreative).
-  const PLANILHA = "URL_DO_SCRIPT";
+  const PLANILHA = "https://script.google.com/macros/s/AKfycbwr5w9Nz19WqUDDurYg1V0dlREAExrwJcFiwcHyqArPDvmdzfWU3CKmiMSzMRt-mn1P/exec";
   const form = document.getElementById("lista");
   const erro = document.getElementById("erro");
   const enviar = document.getElementById("enviar");
@@ -132,7 +168,7 @@
   form.addEventListener("change", () => {
     const homem = form.tipo.value === "homem";
     form.classList.toggle("homem", homem);
-    enviar.textContent = homem ? "Já paguei, mandar comprovante" : "Confirmar no WhatsApp";
+    enviar.textContent = homem ? "Já paguei, confirmar" : "Confirmar presença";
     erro.textContent = "";
   });
 
@@ -142,8 +178,51 @@
     catch { e.target.textContent = "Segure e copie"; }
   });
 
-  // Quem volta do WhatsApp pelo botão de voltar encontra o botão liberado de novo.
-  addEventListener("pageshow", () => { enviar.disabled = false; form.dispatchEvent(new Event("change")); });
+  // Quem convidou chega pelo link ?por=Nome e vai junto para a planilha.
+  const por = (new URLSearchParams(location.search).get("por") || "").trim().slice(0, 60);
+  if (por) { const el = document.getElementById("por"); el.textContent = `Convite de ${por}`; el.hidden = false; }
+
+  const pronto = document.getElementById("pronto");
+
+  // Grava na planilha. Devolve true só quando o script respondeu "ok".
+  // text/plain evita o preflight de CORS, que o Apps Script não responde.
+  async function gravar(tipo, nome) {
+    if (!PLANILHA.startsWith("https://")) return false;
+    try {
+      const r = await fetch(PLANILHA, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ tipo, nome, por }) });
+      return (await r.text()).trim() === "ok";
+    } catch { return false; }
+  }
+
+  async function mostrarNomes() {
+    try {
+      const { total, nomes } = await (await fetch(PLANILHA)).json();
+      if (!total) return;
+      const ul = document.getElementById("nomes");
+      ul.replaceChildren(...nomes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
+      if (total > nomes.length) ul.append(Object.assign(document.createElement("li"), { className: "mais", textContent: `+${total - nomes.length}` }));
+      document.getElementById("na-lista").hidden = false;
+    } catch { /* sem nomes, a tela segue sem esse bloco */ }
+  }
+
+  function prepararConvites(nome) {
+    // shortcut: o limite de 2 convites fica só no navegador (localStorage); trocar por código único por convidado se alguém abusar.
+    const chave = `farra-cf-convites:${nome}`;
+    let usados = [];
+    try { usados = JSON.parse(localStorage.getItem(chave)) || []; } catch {}
+    const link = `${location.origin}${location.pathname}?por=${encodeURIComponent(nome)}`;
+    const texto = `Você é meu convidado na FARRA. Close Friends. Sexta 11/12, 22h, Wake Park Palmeiras. Funk & House. Põe seu nome na lista: ${link}`;
+    document.querySelectorAll(".convite").forEach((b) => {
+      const marcar = () => { b.disabled = true; b.textContent = `Convite ${b.dataset.n} enviado`; };
+      if (usados.includes(b.dataset.n)) marcar();
+      b.addEventListener("click", () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+        usados.push(b.dataset.n);
+        try { localStorage.setItem(chave, JSON.stringify(usados)); } catch {}
+        marcar();
+      });
+    });
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -151,18 +230,35 @@
     const nome = form.nome.value.trim().replace(/\s+/g, " ");
     if (!tipo) { erro.textContent = "Escolha mulher ou homem."; return; }
     if (nome.split(" ").length < 2) { erro.textContent = "Escreva nome e sobrenome."; form.nome.focus(); return; }
-    const texto = tipo === "homem"
-      ? `Oi! Fiz o Pix de R$ 30 da FARRA. Close Friends (sexta 11/12, Wake Park Palmeiras). Nome para a lista: ${nome}. Segue o comprovante:`
-      : `Oi! Quero meu nome na lista da FARRA. Close Friends (sexta 11/12, Wake Park Palmeiras). Nome: ${nome}`;
-    // Grava na planilha antes de abrir o WhatsApp. Se a planilha demorar ou falhar,
-    // segue para o WhatsApp mesmo assim: a mensagem lá continua valendo como confirmação.
     enviar.disabled = true;
     enviar.textContent = "Enviando...";
-    await Promise.race([
-      PLANILHA.startsWith("https://") && fetch(PLANILHA, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ tipo, nome }) }).catch(() => {}),
-      new Promise((r) => setTimeout(r, 2500)),
-    ]);
-    location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    const gravou = await gravar(tipo, nome);
+
+    const primeiro = nome.split(" ")[0];
+    const titulo = document.getElementById("pronto-titulo");
+    const textoTela = document.getElementById("pronto-texto");
+    const whatsapp = document.getElementById("whatsapp");
+    if (tipo === "homem") {
+      titulo.textContent = `Falta o comprovante, ${primeiro}.`;
+      textoTela.textContent = "Mande o comprovante do Pix no WhatsApp. Seu nome entra na lista quando o pagamento cair.";
+      whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz o Pix de R$ 30 da FARRA. Close Friends (sexta 11/12, Wake Park Palmeiras). Nome para a lista: ${nome}. Segue o comprovante:`)}`;
+      whatsapp.hidden = false;
+    } else if (gravou) {
+      titulo.textContent = `Você está na lista, ${primeiro}.`;
+      textoTela.textContent = "Leve documento com foto. Nome na lista é pessoal e intransferível.";
+    } else {
+      // A planilha falhou: a confirmação vai pelo WhatsApp para o nome não se perder.
+      titulo.textContent = `Quase lá, ${primeiro}.`;
+      textoTela.textContent = "Não conseguimos salvar seu nome agora. Confirme pelo WhatsApp.";
+      whatsapp.textContent = "Confirmar no WhatsApp";
+      whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Quero meu nome na lista da FARRA. Close Friends (sexta 11/12, Wake Park Palmeiras). Nome: ${nome}`)}`;
+      whatsapp.hidden = false;
+    }
+    prepararConvites(nome);
+    form.hidden = true;
+    pronto.hidden = false;
+    pronto.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (gravou) mostrarNomes();
   });
 </script>
 </body>
