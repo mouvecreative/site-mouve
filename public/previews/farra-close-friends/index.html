@@ -87,8 +87,8 @@
 
   /* Local: o nome do lugar e o botão abrem o Google Maps. */
   .dados a { color: inherit; text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
-  .links { display: flex; justify-content: center; gap: 24px; font-size: 11px; color: var(--cinza); }
-  .links a { color: var(--cinza); text-decoration: underline; text-decoration-color: var(--fumaca); text-underline-offset: 6px; padding: 8px 0; }
+  .links { display: flex; justify-content: center; gap: 18px; font-size: 9px; letter-spacing: .1em; color: var(--cinza); }
+  .links a { color: var(--cinza); text-decoration: underline; text-decoration-color: var(--fumaca); text-underline-offset: 4px; padding: 10px 0; }
   .links a:focus-visible { outline: 2px solid var(--papel); outline-offset: 4px; }
 
   /* Lista aberta para quem quiser ver quem já confirmou. */
@@ -105,7 +105,11 @@
   @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes aparecer { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
   main > * { animation: subir .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .5s cubic-bezier(.3,1.6,.5,1) both; }
+  /* FARRA: cada letra sobe de trás de uma máscara, uma depois da outra, e o ponto chega por último. */
+  @keyframes letra { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
+  .letras { display: inline-block; overflow: hidden; padding-bottom: .04em; vertical-align: bottom; }
+  .letras span { display: inline-block; animation: letra .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(250ms + var(--l) * 70ms); }
+  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .8s cubic-bezier(.3,1.6,.5,1) both; }
   .pronto:not([hidden]) { animation: subir .5s ease both; }
   .nomes li { animation: subir .4s ease both; animation-delay: calc(var(--n, 0) * 45ms); }
   .enviar, .botao { transition: transform .15s ease, filter .15s ease; }
@@ -126,7 +130,7 @@
   </div>
 
   <header class="capa" style="--i:1">
-    <h1>Farra<svg class="ponto" viewBox="0 0 100 100" aria-label="."><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
+    <h1 aria-label="Farra."><span class="letras" aria-hidden="true"><span style="--l:0">F</span><span style="--l:1">a</span><span style="--l:2">r</span><span style="--l:3">r</span><span style="--l:4">a</span></span><svg class="ponto" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
     <p class="cf">Close Friends</p>
     <p class="mono">Funk &amp; House · Se você recebeu, você é nosso convidado.</p>
     <p class="mono por" id="por" hidden></p>
