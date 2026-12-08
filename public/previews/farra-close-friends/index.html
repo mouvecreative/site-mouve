@@ -186,9 +186,9 @@
       <ul class="nomes" id="nomes"></ul>
     </div>
     <div class="bloco">
-      <h3>Chame quem você quiser</h3>
-      <p>O botão abre o WhatsApp com o seu link de convite. Mande para quantas pessoas quiser.</p>
-      <button type="button" class="botao linha convite">Enviar convite</button>
+      <h3>Você tem 2 convites</h3>
+      <p>Cada toque abre o WhatsApp com o seu link de convite. Escolha bem quem vai com você.</p>
+      <button type="button" class="botao linha convite">Enviar convite (2 restantes)</button>
     </div>
   </section>
 
@@ -297,11 +297,26 @@
     } catch { status.textContent = "Não deu para carregar a lista agora. Tente de novo."; }
   });
 
+  // Cada pessoa tem 2 convites. Cada toque no botão gasta um.
+  // shortcut: a contagem fica no localStorage do aparelho; contar na planilha por "Convidado por" se precisar travar de verdade.
+  const CONVITES = 2;
   function prepararConvites(nome) {
-    // Sem limite de convites: o botão pode ser usado quantas vezes a pessoa quiser.
+    const botao = document.querySelector(".convite");
+    let usados = 0;
+    try { usados = Number(localStorage.getItem("farra-cf-convites")) || 0; } catch {}
+    const atualizar = () => {
+      const restam = CONVITES - usados;
+      botao.disabled = restam <= 0;
+      botao.textContent = restam <= 0 ? "Convites enviados" : `Enviar convite (${restam} ${restam === 1 ? "restante" : "restantes"})`;
+    };
+    atualizar();
     const link = `${location.origin}${location.pathname}?por=${encodeURIComponent(nome)}`;
-    const texto = `Você é meu convidado na FARRA. Close Friends. Sexta 11/12, 22h, Wake Park Palmeiras. Funk & House. Põe seu nome na lista: ${link}`;
-    document.querySelector(".convite").addEventListener("click", () => {
+    const texto = `Você é meu convidado na FARRA. Close Friends. Sexta 11/12, 22h, Wake Park Palmeiras. Funk & House. Coloque seu nome na lista: ${link}`;
+    botao.addEventListener("click", () => {
+      if (usados >= CONVITES) return;
+      usados++;
+      try { localStorage.setItem("farra-cf-convites", usados); } catch {}
+      atualizar();
       window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     });
   }
