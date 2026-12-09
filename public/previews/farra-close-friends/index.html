@@ -36,6 +36,7 @@
   .dados div { display: grid; gap: 2px; }
   .dados div:nth-child(even) { text-align: right; }
   .dados small { color: var(--cinza); }
+  .dados .line { grid-column: 1 / -1; text-align: left; }
   .dados b { font-stretch: 112%; font-weight: 700; font-size: 20px; text-transform: uppercase; line-height: 1.15; }
 
   form { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 20px; }
@@ -139,6 +140,7 @@
   <div class="dados" style="--i:2">
     <div><small class="mono">Sexta</small><b>11.12 · 22h</b></div>
     <div><small class="mono">Onde</small><b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Santos+Dumont,+747,+Centro,+Uberl%C3%A2ndia+-+MG" target="_blank" rel="noopener">Santos Dumont, 747</a></b></div>
+    <div class="line"><small class="mono">Line</small><b>Theogalli · Francisco · Zem · Biasi</b></div>
   </div>
 
   <form id="lista" novalidate style="--i:4">
