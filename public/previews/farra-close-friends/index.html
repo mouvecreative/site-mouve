@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   /* Página de lista da FARRA. Close Friends: escolhe mulher/homem, digita o nome e vai para o WhatsApp da Mouve.
-     Homem paga R$ 50 no Pix antes e manda o comprovante. A lista fica na planilha do Apps Script (PLANILHA). */
+     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). A lista fica na planilha do Apps Script (PLANILHA). */
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
@@ -55,7 +55,7 @@
   .campo .uso { color: var(--cinza); font-size: 12px; margin-top: 8px; }
 
   .pix { display: none; gap: 12px; padding: 16px; border: 1px dashed var(--fumaca); }
-  .homem .pix { display: grid; }
+  .escolheu .pix { display: grid; }
   .pix p { color: var(--cinza); font-size: 15px; }
   .pix p b { color: var(--papel); }
   .chave { display: flex; gap: 8px; align-items: stretch; }
@@ -147,7 +147,7 @@
     <fieldset>
       <legend>Coloque seu nome na lista</legend>
       <div class="opcoes">
-        <input type="radio" name="tipo" id="mulher" value="mulher"><label for="mulher"><b>Mulher</b><span>Grátis, só o nome</span></label>
+        <input type="radio" name="tipo" id="mulher" value="mulher"><label for="mulher"><b>Mulher</b><span>R$ 50 no Pix</span></label>
         <input type="radio" name="tipo" id="homem" value="homem"><label for="homem"><b>Homem</b><span>R$ 50 no Pix</span></label>
       </div>
     </fieldset>
@@ -228,9 +228,9 @@
   });
 
   form.addEventListener("change", () => {
-    const homem = form.tipo.value === "homem";
-    form.classList.toggle("homem", homem);
-    enviar.textContent = homem ? "Já paguei, confirmar" : "Confirmar presença";
+    const escolheu = Boolean(form.tipo.value);
+    form.classList.toggle("escolheu", escolheu);
+    enviar.textContent = escolheu ? "Já paguei, confirmar" : "Confirmar presença";
     erro.textContent = "";
   });
 
@@ -339,22 +339,11 @@
     const titulo = document.getElementById("pronto-titulo");
     const textoTela = document.getElementById("pronto-texto");
     const whatsapp = document.getElementById("whatsapp");
-    if (tipo === "homem") {
-      titulo.textContent = `Falta o comprovante, ${primeiro}.`;
-      textoTela.textContent = "Mande o comprovante do Pix no WhatsApp. Seu nome entra na lista quando o pagamento cair.";
-      whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz o Pix de R$ 50 da FARRA. Close Friends (sexta 11/12, Rua Santos Dumont, 747, Centro). Nome para a lista: ${nome}. Segue o comprovante:`)}`;
-      whatsapp.hidden = false;
-    } else if (gravou) {
-      titulo.textContent = `Você está na lista, ${primeiro}.`;
-      textoTela.textContent = "Leve documento com foto. Nome na lista é pessoal e intransferível.";
-    } else {
-      // A planilha falhou: a confirmação vai pelo WhatsApp para o nome não se perder.
-      titulo.textContent = `Quase lá, ${primeiro}.`;
-      textoTela.textContent = "Não conseguimos salvar seu nome agora. Confirme pelo WhatsApp.";
-      whatsapp.textContent = "Confirmar no WhatsApp";
-      whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Quero meu nome na lista da FARRA. Close Friends (sexta 11/12, Rua Santos Dumont, 747, Centro). Nome: ${nome}`)}`;
-      whatsapp.hidden = false;
-    }
+    // Todo mundo paga: o nome entra na lista quando o comprovante do Pix chega no WhatsApp.
+    titulo.textContent = `Falta o comprovante, ${primeiro}.`;
+    textoTela.textContent = "Mande o comprovante do Pix no WhatsApp. Seu nome entra na lista quando o pagamento cair.";
+    whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz o Pix de R$ 50 da FARRA. Close Friends (sexta 11/12, Rua Santos Dumont, 747, Centro). Nome para a lista: ${nome}. Segue o comprovante:`)}`;
+    whatsapp.hidden = false;
     prepararConvites(nome);
     form.hidden = true;
     pronto.hidden = false;
