@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   /* Página de lista da FARRA. Close Friends: escolhe mulher/homem, digita o nome e vai para o WhatsApp da Mouve.
-     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). Homem passa a R$ 100 em 11/12 às 22h. A lista fica na planilha do Apps Script (PLANILHA). */
+     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). Homem passa a R$ 100 em 11/12 às 22h. Lista esgotada em 11/12 às 22h20: o formulário fica escondido e entra o aviso de portaria. A lista fica na planilha do Apps Script (PLANILHA). */
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
@@ -143,7 +143,14 @@
     <div class="line"><small class="mono">Line</small><b>Theogalli · Francisco · Zem · Biasi</b></div>
   </div>
 
-  <form id="lista" novalidate style="--i:4">
+  <section class="pronto" style="--i:4" aria-live="polite">
+    <div class="bloco">
+      <h2>Sold out.</h2>
+      <p>Ingressos na portaria, mediante a lotação da casa.</p>
+    </div>
+  </section>
+
+  <form id="lista" novalidate style="--i:4" hidden>
     <fieldset>
       <legend>Coloque seu nome na lista</legend>
       <div class="opcoes">
