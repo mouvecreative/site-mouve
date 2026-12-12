@@ -19,8 +19,8 @@
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
-  /* Fundo: porta com cordão (identidade da Farra), em preto e branco e bem escurecida, fixa atrás do conteúdo. */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.82) 45%, rgba(10,10,10,.95) 100%), url(/previews/farra-close-friends/fundo.jpg) 61% center/cover; filter: grayscale(1) contrast(1.1); }
+  /* Fundo do Abre-Alas: confete e serpentina (fundo-carnaval.svg), escurecido, fixo atrás do conteúdo. A porta com cordão da Close Friends continua em fundo.jpg. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.7) 45%, rgba(10,10,10,.9) 100%), url(/previews/farra-close-friends/fundo-carnaval.svg) center/cover; }
   main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 40px; }
   .mono { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
   .topo { display: flex; justify-content: space-between; align-items: center; }
