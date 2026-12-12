@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FARRA. Close Friends · 11.12</title>
-<meta name="description" content="Apenas convidados. Sexta 11.12, 22h, Rua Santos Dumont, 747, Centro. Funk e House.">
+<title>FARRA. Abre-Alas · 30.01</title>
+<meta name="description" content="Save the date. Sábado 30.01. Mais informações em breve.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="FARRA. Close Friends · 11.12">
-<meta property="og:description" content="Se você recebeu, você é nosso convidado. Sexta 11.12, 22h, Rua Santos Dumont, 747, Centro.">
+<meta property="og:title" content="FARRA. Abre-Alas · 30.01">
+<meta property="og:description" content="Save the date. Sábado 30.01. Mais informações em breve.">
 <meta property="og:image" content="https://site-mouve.vercel.app/previews/farra-close-friends/og.jpg">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   /* Página de lista da FARRA. Close Friends: escolhe mulher/homem, digita o nome e vai para o WhatsApp da Mouve.
-     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). Homem passa a R$ 100 em 11/12 às 22h. Lista esgotada em 11/12 às 22h20: o formulário fica escondido e entra o aviso de portaria. A lista fica na planilha do Apps Script (PLANILHA). */
+     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). Homem passa a R$ 100 em 11/12 às 22h. Lista esgotada em 11/12 às 22h20: o formulário fica escondido e entra o aviso de portaria. A lista fica na planilha do Apps Script (PLANILHA).
+     Em 12/12 a página virou o save the date da FARRA. Abre-Alas (sábado 30/01/2027): sem local, horário nem lista; o formulário da Close Friends segue escondido até a lista nova abrir. */
   :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
@@ -132,22 +133,20 @@
 
   <header class="capa" style="--i:1">
     <h1 aria-label="Farra."><span class="letras" aria-hidden="true"><span style="--l:0">F</span><span style="--l:1">a</span><span style="--l:2">r</span><span style="--l:3">r</span><span style="--l:4">a</span></span><svg class="ponto" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
-    <p class="cf">Close Friends</p>
-    <p class="mono">Funk &amp; House · Se você recebeu, você é nosso convidado.</p>
+    <p class="cf">Abre-Alas</p>
+    <p class="mono">Funk &amp; House · Save the date.</p>
     <p class="mono por" id="por" hidden></p>
   </header>
 
   <div class="dados" style="--i:2">
-    <div><small class="mono">Sexta</small><b>11.12 · 22h</b></div>
-    <div><small class="mono">Onde</small><b><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Santos+Dumont,+747,+Centro,+Uberl%C3%A2ndia+-+MG" target="_blank" rel="noopener">Santos Dumont, 747</a></b></div>
-    <div class="line"><small class="mono">Line</small><b>Theogalli · Francisco · Zem · Biasi</b></div>
+    <div><small class="mono">Sábado</small><b>30.01</b></div>
+    <div><small class="mono">Onde</small><b>Em breve</b></div>
   </div>
 
   <section class="pronto" style="--i:4" aria-live="polite">
     <div class="bloco">
-      <h2>Sold out.</h2>
-      <p>Ingressos na portaria, mediante a lotação da casa.</p>
-      <p>Obrigado a todos que colocaram o nome. Se você não conseguiu nesta edição, nos vemos na próxima.</p>
+      <h2>Save the date.</h2>
+      <p>A lista abre em breve. Fique de olho.</p>
     </div>
   </section>
 
@@ -211,7 +210,6 @@
   </details>
 
   <nav class="links mono" style="--i:6">
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Santos+Dumont,+747,+Centro,+Uberl%C3%A2ndia+-+MG" target="_blank" rel="noopener">Como chegar</a>
     <a id="info" target="_blank" rel="noopener">Mais informações</a>
   </nav>
 
@@ -223,7 +221,7 @@
   const WHATSAPP = "5534984251140";
   // App da web do Apps Script que grava a lista na planilha "FARRA. Close Friends 04-12 - Lista" (Drive da mouvecreative).
   const PLANILHA = "https://script.google.com/macros/s/AKfycbwr5w9Nz19WqUDDurYg1V0dlREAExrwJcFiwcHyqArPDvmdzfWU3CKmiMSzMRt-mn1P/exec";
-  document.getElementById("info").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Oi! Quero mais informações sobre a FARRA. Close Friends (sexta 11/12, Rua Santos Dumont, 747, Centro).")}`;
+  document.getElementById("info").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Oi! Quero mais informações sobre a FARRA. Abre-Alas (sábado 30/01).")}`;
   const form = document.getElementById("lista");
   const erro = document.getElementById("erro");
   const enviar = document.getElementById("enviar");
@@ -298,7 +296,6 @@
   // A lista só aparece para quem já confirmou (nesta visita ou antes, neste aparelho).
   // shortcut: a marca fica no localStorage e os nomes vêm de um GET público; trocar por código por pessoa se precisar fechar de verdade.
   const verLista = document.getElementById("ver-lista");
-  try { if (localStorage.getItem("farra-cf-confirmou")) verLista.hidden = false; } catch {}
 
   // "Ver quem está na lista": busca de novo a cada abertura para mostrar quem acabou de entrar.
   document.getElementById("ver-lista").addEventListener("toggle", async (e) => {
