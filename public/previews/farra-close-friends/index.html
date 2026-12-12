@@ -4,363 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FARRA. Abre-Alas · 30.01</title>
-<meta name="description" content="Save the date. Sábado 30.01. Mais informações em breve.">
+<meta name="description" content="Save the date. Sábado 30.01. Funk, House e Sertanejo.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="FARRA. Abre-Alas · 30.01">
-<meta property="og:description" content="Save the date. Sábado 30.01. Mais informações em breve.">
+<meta property="og:description" content="Save the date. Sábado 30.01. Funk, House e Sertanejo.">
 <meta property="og:image" content="https://site-mouve.vercel.app/previews/farra-close-friends/og.jpg">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Página de lista da FARRA. Close Friends: escolhe mulher/homem, digita o nome e vai para o WhatsApp da Mouve.
-     Mulher e homem pagam R$ 50 no Pix antes e mandam o comprovante (lista feminina grátis acabou em 11/12 às 20h40). Homem passa a R$ 100 em 11/12 às 22h. Lista esgotada em 11/12 às 22h20: o formulário fica escondido e entra o aviso de portaria. A lista fica na planilha do Apps Script (PLANILHA).
-     Em 12/12 a página virou o save the date da FARRA. Abre-Alas (sábado 30/01/2027): sem local, horário nem lista; o formulário da Close Friends segue escondido até a lista nova abrir. */
-  :root { --preto:#0A0A0A; --carvao:#161618; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
+  /* Save the date da FARRA. Abre-Alas (sábado 30/01/2027), em farrafriends.com.br.
+     Só o nome, a data e o botão "Quero ser o primeiro a saber", que abre o campo de WhatsApp.
+     O número vai para a aba "Abre-Alas - Quero saber" da planilha da lista, pelo mesmo Apps Script da Close Friends
+     (Farra/edicoes/close-friends-0412/apps-script.gs). A página da Close Friends de 11/12 está no histórico do git. */
+  :root { --preto:#0A0A0A; --fumaca:#2A2A2D; --cinza:#8E8E93; --papel:#F5F3EE; --verde:#35C759; color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100svh; }
-  /* Fundo do Abre-Alas: confete e serpentina (fundo-carnaval.svg), escurecido, fixo atrás do conteúdo. A porta com cordão da Close Friends continua em fundo.jpg. */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,.7) 45%, rgba(10,10,10,.9) 100%), url(/previews/farra-close-friends/fundo-carnaval.svg) center/cover; }
-  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 40px; }
+  body { background: var(--preto); color: var(--papel); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  /* Fundo: confete e serpentina esparsos (fundo-carnaval.svg), escurecido no meio para o texto. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(10,10,10,.85) 0%, rgba(10,10,10,.45) 75%), url(/previews/farra-close-friends/fundo-carnaval.svg) center/cover; }
+  main { max-width: 420px; margin: 0 auto; min-height: 100svh; padding: 48px 20px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 28px; }
   .mono { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
-  .topo { display: flex; justify-content: space-between; align-items: center; }
-  .topo svg { width: 36px; height: 36px; color: var(--papel); }
+  .cinza { color: var(--cinza); }
 
-  .capa { display: grid; justify-items: center; text-align: center; gap: 14px; padding-top: 16px; }
-  /* O ponto do wordmark é o símbolo do close friends. */
+  h1 { font-stretch: 125%; font-weight: 800; letter-spacing: -.035em; line-height: .85; font-size: clamp(60px, 20vw, 96px); text-transform: uppercase; white-space: nowrap; }
   .ponto { width: .25em; height: .25em; margin-left: .05em; vertical-align: baseline; }
-  h1 { font-stretch: 125%; font-weight: 800; letter-spacing: -.035em; line-height: .85; font-size: clamp(60px, 20vw, 96px); text-transform: uppercase; margin-top: 8px; white-space: nowrap; }
-  .cf { font-family: "IBM Plex Mono", Menlo, monospace; font-weight: 500; font-size: clamp(15px, 4.6vw, 20px); letter-spacing: .32em; text-transform: uppercase; }
-  .capa .mono { color: var(--papel); margin-top: 6px; }
+  .nome { font-family: "IBM Plex Mono", Menlo, monospace; font-weight: 500; font-size: clamp(15px, 4.6vw, 20px); letter-spacing: .32em; text-transform: uppercase; margin-top: 14px; }
+  .data { font-stretch: 112%; font-weight: 700; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; }
 
-  .dados { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--papel); padding-top: 14px; gap: 12px; }
-  .dados div { display: grid; gap: 2px; }
-  .dados div:nth-child(even) { text-align: right; }
-  .dados small { color: var(--cinza); }
-  .dados .line { grid-column: 1 / -1; text-align: left; }
-  .dados b { font-stretch: 112%; font-weight: 700; font-size: 20px; text-transform: uppercase; line-height: 1.15; }
-
-  form { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 20px; }
-  fieldset { border: 0; padding: 0; display: grid; gap: 10px; }
-  legend, label { font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); margin-bottom: 10px; }
-  .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .opcoes input { position: absolute; opacity: 0; pointer-events: none; }
-  .opcoes label { margin: 0; display: grid; gap: 4px; padding: 16px 14px; border: 1px solid var(--fumaca); color: var(--papel); cursor: pointer; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 16px; }
-  .opcoes label b { font-weight: 700; font-size: 18px; }
-  .opcoes label span { color: var(--cinza); font-size: 14px; }
-  .opcoes input:checked + label { border-color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
-  .opcoes input:focus-visible + label { outline: 2px solid var(--papel); outline-offset: 2px; }
-  .campo { display: grid; }
-  .campo input { width: 100%; padding: 14px; background: var(--preto); border: 1px solid var(--fumaca); color: var(--papel); font: inherit; font-size: 17px; border-radius: 0; }
-  .campo input:focus { outline: none; border-color: var(--papel); }
-  .campo .uso { color: var(--cinza); font-size: 12px; margin-top: 8px; }
-
-  .pix { display: none; gap: 12px; padding: 16px; border: 1px dashed var(--fumaca); }
-  .escolheu .pix { display: grid; }
-  .pix p { color: var(--cinza); font-size: 15px; }
-  .pix p b { color: var(--papel); }
-  .chave { display: flex; gap: 8px; align-items: stretch; }
-  .chave code { flex: 1; min-width: 0; padding: 12px; background: var(--preto); border: 1px solid var(--fumaca); font-family: "IBM Plex Mono", Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
-  button { font: inherit; cursor: pointer; border-radius: 0; }
-  .copiar { padding: 0 14px; background: transparent; border: 1px solid var(--papel); color: var(--papel); font-family: "IBM Plex Mono", Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .enviar { width: 100%; padding: 18px; background: var(--verde); color: var(--preto); border: 0; font-stretch: 112%; font-weight: 800; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
-  .enviar:focus-visible, .copiar:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
+  .acao { width: 100%; display: grid; gap: 12px; }
+  button, input { font: inherit; border-radius: 0; }
+  .botao { width: 100%; padding: 16px; background: transparent; color: var(--papel); border: 1px solid var(--papel); cursor: pointer; font-stretch: 112%; font-weight: 800; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; transition: background .15s ease, color .15s ease; }
+  .botao.cheio { background: var(--verde); color: var(--preto); border-color: var(--verde); }
+  .botao:disabled { opacity: .6; cursor: default; }
+  .botao:focus-visible, input:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
+  @media (hover: hover) { .botao:not(.cheio):hover { background: var(--papel); color: var(--preto); } }
+  input { width: 100%; padding: 14px; background: var(--preto); border: 1px solid var(--fumaca); color: var(--papel); font-size: 17px; text-align: center; }
+  label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .erro { color: #FF453A; font-size: 14px; min-height: 1.5em; }
-  .nota { color: var(--cinza); font-size: 14px; text-align: center; }
-  footer { text-align: center; color: var(--cinza); }
-  .por { color: var(--verde); }
-
-  /* Tela depois da confirmação: status, quem já está na lista e o botão de convite. */
-  .pronto { border-top: 1px solid var(--fumaca); padding-top: 28px; display: grid; gap: 28px; }
   [hidden] { display: none !important; }
-  form[hidden], .lista[hidden], .pronto[hidden], .bloco[hidden], .por[hidden] { display: none; }
-  .pronto h2 { font-stretch: 112%; font-weight: 800; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
-  .pronto p { color: var(--cinza); font-size: 15px; }
-  .bloco { display: grid; gap: 12px; }
-  .bloco h3 { font-family: "IBM Plex Mono", Menlo, monospace; font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
-  .nomes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .nomes li { padding: 6px 10px; border: 1px solid var(--fumaca); font-size: 15px; }
-  .nomes li.mais { color: var(--cinza); }
-  .botao { display: block; width: 100%; padding: 16px; text-align: center; text-decoration: none; font-stretch: 112%; font-weight: 800; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
-  .botao.cheio { background: var(--verde); color: var(--preto); border: 0; }
-  .botao.linha { background: transparent; color: var(--papel); border: 1px solid var(--papel); }
-  .botao.linha:disabled { color: var(--cinza); border-color: var(--fumaca); cursor: default; }
-  .botao:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
 
-  /* Local: o nome do lugar e o botão abrem o Google Maps. */
-  .dados a { color: inherit; text-decoration: underline; text-decoration-color: var(--verde); text-underline-offset: 4px; }
-  .links { display: flex; justify-content: center; gap: 18px; font-size: 9px; letter-spacing: .1em; color: var(--cinza); }
-  .links a { color: var(--cinza); text-decoration: underline; text-decoration-color: var(--fumaca); text-underline-offset: 4px; padding: 10px 0; }
-  .links a:focus-visible { outline: 2px solid var(--papel); outline-offset: 4px; }
-
-  /* Lista aberta para quem quiser ver quem já confirmou. */
-  .lista { border-top: 1px solid var(--fumaca); border-bottom: 1px solid var(--fumaca); }
-  .lista summary { list-style: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
-  .lista summary::-webkit-details-marker { display: none; }
-  .lista summary::after { content: "+"; font-size: 20px; color: var(--verde); transition: transform .3s ease; }
-  .lista[open] summary::after { transform: rotate(45deg); }
-  .lista summary:focus-visible { outline: 2px solid var(--papel); outline-offset: -2px; }
-  .lista .conteudo { padding: 0 0 20px; display: grid; gap: 12px; }
-  .lista .conteudo p { color: var(--cinza); font-size: 14px; }
-
-  /* Animações: entrada em cascata, o ponto do close friends aparecendo e os nomes chegando um a um. */
-  @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes aparecer { from { opacity: 0; transform: scale(.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
-  main > * { animation: subir .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-  /* FARRA: cada letra sobe de trás de uma máscara, uma depois da outra, e o ponto chega por último. */
-  @keyframes letra { from { transform: translateY(105%); filter: blur(6px); } to { transform: none; filter: none; } }
-  .letras { display: inline-block; overflow: hidden; padding-bottom: .04em; vertical-align: bottom; }
-  .letras span { display: inline-block; animation: letra .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(250ms + var(--l) * 70ms); }
-  .ponto { display: inline-block; transform-origin: center; animation: aparecer .6s .8s cubic-bezier(.3,1.6,.5,1) both; }
-  .pronto:not([hidden]) { animation: subir .5s ease both; }
-  .nomes li { animation: subir .4s ease both; animation-delay: calc(var(--n, 0) * 45ms); }
-  .enviar, .botao { transition: transform .15s ease, filter .15s ease; }
-  .enviar:active, .botao:active { transform: scale(.98); }
-  @media (hover: hover) { .enviar:hover, .botao.cheio:hover { filter: brightness(1.1); } .botao.linha:hover { background: var(--papel); color: var(--preto); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  main > * { animation: subir .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="topo" style="--i:0">
-    <svg viewBox="0 0 100 100" role="img" aria-label="Farra">
-      <g fill="currentColor" transform="translate(23 0)"><ellipse cx="0" cy="83" rx="15" ry="4.5"/><rect x="-3.5" y="25" width="7" height="58" rx="1.2"/><circle cx="0" cy="18.5" r="6.8"/><rect x="-5.5" y="28" width="11" height="4" rx="2"/></g>
-      <g fill="currentColor" transform="translate(77 0)"><ellipse cx="0" cy="83" rx="15" ry="4.5"/><rect x="-3.5" y="25" width="7" height="58" rx="1.2"/><circle cx="0" cy="18.5" r="6.8"/><rect x="-5.5" y="28" width="11" height="4" rx="2"/></g>
-      <path d="M 29 31 C 36 47 64 47 71 31" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/>
-    </svg>
-    <span class="mono">Apenas convidados</span>
-  </div>
+  <p class="mono cinza" style="--i:0">Save the date</p>
 
-  <header class="capa" style="--i:1">
-    <h1 aria-label="Farra."><span class="letras" aria-hidden="true"><span style="--l:0">F</span><span style="--l:1">a</span><span style="--l:2">r</span><span style="--l:3">r</span><span style="--l:4">a</span></span><svg class="ponto" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
-    <p class="cf">Abre-Alas</p>
-    <p class="mono">Funk &amp; House · Edição de Carnaval</p>
-    <p class="mono por" id="por" hidden></p>
+  <header style="--i:1">
+    <h1 aria-label="Farra.">Farra<svg class="ponto" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#35C759"/><polygon points="50,25 56.5,42.6 75.2,43.3 60.5,54.9 65.6,72.9 50,62.4 34.4,72.9 39.5,54.9 24.8,43.3 43.5,42.6" fill="#F5F3EE" stroke="#F5F3EE" stroke-width="3" stroke-linejoin="round"/></svg></h1>
+    <p class="nome">Abre-Alas</p>
   </header>
 
-  <div class="dados" style="--i:2">
-    <div><small class="mono">Sábado</small><b>30.01</b></div>
-    <div><small class="mono">Onde</small><b>Em breve</b></div>
+  <div style="--i:2">
+    <p class="data">Sábado · 30.01</p>
+    <p class="mono cinza">Funk · House · Sertanejo</p>
   </div>
 
-  <section class="pronto" style="--i:4" aria-live="polite">
-    <div class="bloco">
-      <h2>Save the date.</h2>
-      <p>A lista abre em breve. Fique de olho.</p>
-    </div>
-  </section>
-
-  <form id="lista" novalidate style="--i:4" hidden>
-    <fieldset>
-      <legend>Coloque seu nome na lista</legend>
-      <div class="opcoes">
-        <input type="radio" name="tipo" id="mulher" value="mulher"><label for="mulher"><b>Mulher</b><span>R$ 50 no Pix</span></label>
-        <input type="radio" name="tipo" id="homem" value="homem"><label for="homem"><b>Homem</b><span id="preco-homem">R$ 50 no Pix</span></label>
+  <div class="acao" style="--i:3">
+    <button type="button" class="botao" id="abrir">Quero ser o primeiro a saber</button>
+    <form id="form" novalidate hidden>
+      <div class="acao">
+        <label for="zap">Seu WhatsApp</label>
+        <input id="zap" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="Seu WhatsApp com DDD">
+        <button class="botao cheio" type="submit" id="enviar">Me avisa</button>
+        <p class="erro" id="erro" role="alert"></p>
       </div>
-    </fieldset>
-
-    <div class="campo">
-      <label for="nome">Nome completo</label>
-      <input id="nome" name="nome" autocomplete="name" maxlength="80" placeholder="Como está no documento">
-    </div>
-
-    <div class="campo">
-      <label for="whatsapp-num">WhatsApp</label>
-      <input id="whatsapp-num" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="(34) 99999-9999" aria-describedby="whatsapp-uso">
-      <small class="uso" id="whatsapp-uso">Usamos só para avisar das próximas Farras.</small>
-    </div>
-
-    <div class="pix" aria-live="polite">
-      <p><b>1.</b> Faça o Pix de <b id="preco-pix">R$ 50,00</b> para a chave abaixo.</p>
-      <div class="chave">
-        <code id="chave">05567389-0429-4647-8a6b-33ca87bb5b67</code>
-        <button type="button" class="copiar" id="copiar">Copiar</button>
-      </div>
-      <p><b>2.</b> Confirme aqui e depois mande o comprovante no WhatsApp. Seu nome entra na lista quando o Pix cair.</p>
-    </div>
-
-    <p class="erro" id="erro" role="alert"></p>
-    <button class="enviar" type="submit" id="enviar">Confirmar presença</button>
-    <p class="nota">Nome na lista é pessoal e intransferível. Leve documento com foto.</p>
-  </form>
-
-  <section class="pronto" id="pronto" hidden aria-live="polite">
-    <div class="bloco">
-      <h2 id="pronto-titulo"></h2>
-      <p id="pronto-texto"></p>
-      <a class="botao cheio" id="whatsapp" target="_blank" rel="noopener" hidden>Mandar comprovante no WhatsApp</a>
-    </div>
-    <div class="bloco" id="na-lista" hidden>
-      <h3>Quem já está na lista</h3>
-      <ul class="nomes" id="nomes"></ul>
-    </div>
-    <div class="bloco">
-      <h3>Você tem 2 convites</h3>
-      <p>Cada toque abre o WhatsApp com o seu link de convite. Escolha bem quem vai com você.</p>
-      <button type="button" class="botao linha convite">Enviar convite (2 restantes)</button>
-    </div>
-  </section>
-
-  <details class="lista" id="ver-lista" style="--i:5" hidden>
-    <summary class="mono">Ver quem está na lista</summary>
-    <div class="conteudo">
-      <p id="lista-status">Carregando...</p>
-      <ul class="nomes" id="lista-toda"></ul>
-    </div>
-  </details>
-
-  <nav class="links mono" style="--i:6">
-    <a id="info" target="_blank" rel="noopener">Mais informações</a>
-  </nav>
-
-  <footer class="mono" style="--i:7">A farra nunca pode parar.</footer>
+    </form>
+    <p class="mono" id="feito" hidden aria-live="polite">Pronto. Você vai ser o primeiro a saber.</p>
+  </div>
 </main>
 
 <script>
-  // WhatsApp da Mouve, que recebe as confirmações e os comprovantes.
-  const WHATSAPP = "5534984251140";
-  // App da web do Apps Script que grava a lista na planilha "FARRA. Close Friends 04-12 - Lista" (Drive da mouvecreative).
+  // Mesmo app da web da lista da Close Friends; com lista "abre-alas" grava só o WhatsApp numa aba própria.
   const PLANILHA = "https://script.google.com/macros/s/AKfycbwr5w9Nz19WqUDDurYg1V0dlREAExrwJcFiwcHyqArPDvmdzfWU3CKmiMSzMRt-mn1P/exec";
-  document.getElementById("info").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Oi! Quero mais informações sobre a FARRA. Abre-Alas (sábado 30/01).")}`;
-  const form = document.getElementById("lista");
+  const abrir = document.getElementById("abrir");
+  const form = document.getElementById("form");
+  const zap = document.getElementById("zap");
   const erro = document.getElementById("erro");
   const enviar = document.getElementById("enviar");
 
-  // Máscara do WhatsApp: (34) 99999-9999 enquanto digita.
-  const campoZap = document.getElementById("whatsapp-num");
-  campoZap.addEventListener("input", () => {
-    const d = campoZap.value.replace(/\D/g, "").slice(0, 11);
-    campoZap.value = d.length > 9 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
-  });
+  abrir.addEventListener("click", () => { abrir.hidden = true; form.hidden = false; zap.focus(); });
 
-  // Homem sobe para R$ 100 às 22h de 11/12 (horário de Brasília); mulher segue R$ 50.
-  const valor = (tipo) => tipo === "homem" && Date.now() >= Date.parse("2026-12-11T22:00:00-03:00") ? 100 : 50;
-  document.getElementById("preco-homem").textContent = `R$ ${valor("homem")} no Pix`;
-  form.addEventListener("change", () => {
-    document.getElementById("preco-homem").textContent = `R$ ${valor("homem")} no Pix`;
-    document.getElementById("preco-pix").textContent = `R$ ${valor(form.tipo.value)},00`;
-    const escolheu = Boolean(form.tipo.value);
-    form.classList.toggle("escolheu", escolheu);
-    enviar.textContent = escolheu ? "Já paguei, confirmar" : "Confirmar presença";
+  // Máscara: (34) 99999-9999 enquanto digita.
+  zap.addEventListener("input", () => {
+    const d = zap.value.replace(/\D/g, "").slice(0, 11);
+    zap.value = d.length > 9 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
     erro.textContent = "";
   });
 
-  document.getElementById("copiar").addEventListener("click", async (e) => {
-    const chave = document.getElementById("chave").textContent;
-    try { await navigator.clipboard.writeText(chave); e.target.textContent = "Copiada"; }
-    catch { e.target.textContent = "Segure e copie"; }
-  });
-
-  // Quem convidou chega pelo link ?por=Nome e vai junto para a planilha.
-  const por = (new URLSearchParams(location.search).get("por") || "").trim().slice(0, 60);
-  if (por) { const el = document.getElementById("por"); el.textContent = `Convite de ${por}`; el.hidden = false; }
-
-  const pronto = document.getElementById("pronto");
-
-  // Grava na planilha. Devolve true só quando o script respondeu "ok".
-  // text/plain evita o preflight de CORS, que o Apps Script não responde.
-  async function gravar(tipo, nome, whatsapp) {
-    if (!PLANILHA.startsWith("https://")) return false;
-    try {
-      const r = await fetch(PLANILHA, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ tipo, nome, whatsapp, por }) });
-      return (await r.text()).trim() === "ok";
-    } catch { return false; }
-  }
-
-  // A planilha devolve todos os confirmados em ordem alfabética (primeiro nome + inicial).
-  async function buscarNomes() {
-    const { nomes } = await (await fetch(PLANILHA)).json();
-    return nomes || [];
-  }
-
-  // Preenche uma lista de nomes; com max, mostra só os primeiros e um "+N" no fim.
-  function preencher(ul, nomes, max = nomes.length) {
-    const itens = nomes.slice(0, max).map((n, i) => {
-      const li = Object.assign(document.createElement("li"), { textContent: n });
-      li.style.setProperty("--n", i);
-      return li;
-    });
-    if (nomes.length > max) itens.push(Object.assign(document.createElement("li"), { className: "mais", textContent: `+${nomes.length - max}` }));
-    ul.replaceChildren(...itens);
-  }
-
-  async function mostrarNomes() {
-    try {
-      const nomes = await buscarNomes();
-      if (!nomes.length) return;
-      preencher(document.getElementById("nomes"), nomes, 12);
-      document.getElementById("na-lista").hidden = false;
-    } catch { /* sem nomes, a tela segue sem esse bloco */ }
-  }
-
-  // A lista só aparece para quem já confirmou (nesta visita ou antes, neste aparelho).
-  // shortcut: a marca fica no localStorage e os nomes vêm de um GET público; trocar por código por pessoa se precisar fechar de verdade.
-  const verLista = document.getElementById("ver-lista");
-
-  // "Ver quem está na lista": busca de novo a cada abertura para mostrar quem acabou de entrar.
-  document.getElementById("ver-lista").addEventListener("toggle", async (e) => {
-    if (!e.target.open) return;
-    const status = document.getElementById("lista-status");
-    status.textContent = "Carregando...";
-    try {
-      const nomes = await buscarNomes();
-      preencher(document.getElementById("lista-toda"), nomes);
-      status.textContent = nomes.length ? `${nomes.length} ${nomes.length === 1 ? "nome confirmado" : "nomes confirmados"}.` : "Ninguém na lista ainda. Seja o primeiro.";
-    } catch { status.textContent = "Não deu para carregar a lista agora. Tente de novo."; }
-  });
-
-  // Cada pessoa tem 2 convites. Cada toque no botão gasta um.
-  // shortcut: a contagem fica no localStorage do aparelho; contar na planilha por "Convidado por" se precisar travar de verdade.
-  const CONVITES = 2;
-  function prepararConvites(nome) {
-    const botao = document.querySelector(".convite");
-    let usados = 0;
-    try { usados = Number(localStorage.getItem("farra-cf-convites")) || 0; } catch {}
-    const atualizar = () => {
-      const restam = CONVITES - usados;
-      botao.disabled = restam <= 0;
-      botao.textContent = restam <= 0 ? "Convites enviados" : `Enviar convite (${restam} ${restam === 1 ? "restante" : "restantes"})`;
-    };
-    atualizar();
-    const link = `${location.origin}${location.pathname}?por=${encodeURIComponent(nome)}`;
-    const texto = `Você é meu convidado na FARRA. Close Friends. Sexta 11/12, 22h, Rua Santos Dumont, 747, Centro. Funk & House. Coloque seu nome na lista: ${link}`;
-    botao.addEventListener("click", () => {
-      if (usados >= CONVITES) return;
-      usados++;
-      try { localStorage.setItem("farra-cf-convites", usados); } catch {}
-      atualizar();
-      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    });
-  }
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const tipo = form.tipo.value;
-    const nome = form.nome.value.trim().replace(/\s+/g, " ");
-    if (!tipo) { erro.textContent = "Escolha mulher ou homem."; return; }
-    if (nome.split(" ").length < 2) { erro.textContent = "Escreva nome e sobrenome."; form.nome.focus(); return; }
-    const zap = campoZap.value.replace(/\D/g, "");
-    if (!/^\d{10,11}$/.test(zap)) { erro.textContent = "Escreva o WhatsApp com DDD."; campoZap.focus(); return; }
+    const numero = zap.value.replace(/\D/g, "");
+    if (!/^\d{10,11}$/.test(numero)) { erro.textContent = "Escreva o WhatsApp com DDD."; zap.focus(); return; }
     enviar.disabled = true;
     enviar.textContent = "Enviando...";
-    const gravou = await gravar(tipo, nome, zap);
-
-    const primeiro = nome.split(" ")[0];
-    const titulo = document.getElementById("pronto-titulo");
-    const textoTela = document.getElementById("pronto-texto");
-    const whatsapp = document.getElementById("whatsapp");
-    // Todo mundo paga: o nome entra na lista quando o comprovante do Pix chega no WhatsApp.
-    titulo.textContent = `Falta o comprovante, ${primeiro}.`;
-    textoTela.textContent = "Mande o comprovante do Pix no WhatsApp. Seu nome entra na lista quando o pagamento cair.";
-    whatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Oi! Fiz o Pix de R$ ${valor(tipo)} da FARRA. Close Friends (sexta 11/12, Rua Santos Dumont, 747, Centro). Nome para a lista: ${nome}. Segue o comprovante:`)}`;
-    whatsapp.hidden = false;
-    prepararConvites(nome);
-    form.hidden = true;
-    pronto.hidden = false;
-    verLista.hidden = false;
-    try { localStorage.setItem("farra-cf-confirmou", "1"); } catch {}
-    pronto.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (gravou) mostrarNomes();
+    try {
+      // text/plain evita o preflight de CORS, que o Apps Script não responde.
+      const r = await fetch(PLANILHA, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ lista: "abre-alas", whatsapp: numero }) });
+      if ((await r.text()).trim() !== "ok") throw new Error();
+      form.hidden = true;
+      document.getElementById("feito").hidden = false;
+    } catch {
+      erro.textContent = "Não deu para salvar agora. Tente de novo.";
+      enviar.disabled = false;
+      enviar.textContent = "Me avisa";
+    }
   });
 </script>
 </body>
